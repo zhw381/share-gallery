@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>共享图库</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>共享图库</h1>
+    <p>拖拽或点击上传，点击图片放大，右键下载</p>
+  </header>
+
+  <div class="upload-zone" id="uploadZone">
+    <div class="upload-zone-inner">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 16V4m0 0L8 8m4-4l4 4M20 16v2a4 4 0 01-4 4H8a4 4 0 01-4-4v-2"/>
+      </svg>
+      <span>拖拽图片到这里上传</span>
+      <span class="upload-hint">或点击选择文件 · PNG / JPG / WebP / GIF</span>
+    </div>
+    <input type="file" id="fileInput" multiple accept="image/*" hidden>
+  </div>
+
+  <div class="toolbar" id="toolbar" style="display:none">
+    <span id="imageCount"></span>
+    <button id="downloadAll">下载全部 (ZIP)</button>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="lightbox-prev" id="lightboxPrev">&lsaquo;</button>
+    <button class="lightbox-next" id="lightboxNext">&rsaquo;</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-actions">
+      <a id="lightboxDownload" href="" download>下载原图</a>
+      <button id="lightboxDelete" class="danger">删除</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
